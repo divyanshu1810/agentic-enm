@@ -1,0 +1,29 @@
+model = "codex-1"
+model_provider = "openai"
+approval_policy = "on-request"
+project_doc_max_bytes = 65536
+project_doc_fallback_filenames = [".agents.md", "CODEX.md"]
+auto_compact = "on-warning"
+web_search = "cached"
+job_max_runtime_seconds = 1800
+
+[mcp_servers.github]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-github"]
+
+[mcp_servers.github.env]
+GITHUB_TOKEN = "${GITHUB_TOKEN}"
+
+[agents.reviewer]
+description = "Reviews architecture, TypeScript, security, MongoDB usage, and test coverage for the Library Management System backend."
+config_file = ".codex/agents/reviewer.toml"
+
+[agents.docgen]
+description = "Generates JSDoc, README API references, and OpenAPI documentation from the backend source."
+config_file = ".codex/agents/docgen.toml"
+
+[agents.dbagent]
+description = "Reviews MongoDB schema changes, indexes, migrations, transactions, and data integrity invariants."
+config_file = ".codex/agents/dbagent.toml"
+
+# disabled_skills = ["db-seed"]
